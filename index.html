@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no, email=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#32060c" />
+  <title>吾家有喜 · 利国治 & 张清芳 婚礼邀请函</title>
+  <meta name="description" content="农历二〇二六年丙午年腊月十一（公历2027年1月18日 星期一）· 广州和苑酒家（花城店）3M层和苑28房 · 利振淋 梁晓燕 敬约" />
+  <meta property="og:title" content="吾家有喜 · 利国治 & 张清芳 婚礼邀请函" />
+  <meta property="og:description" content="农历二〇二六年腊月十一（2027年1月18日）五点恭候 六点入场 · 和苑酒家（花城店）3M层和苑28房" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg-deep: #240408;
+      --bg-mid: #3f0a11;
+      --bg-glow: #5e141d;
+      --gold-bright: #f0d7a0;
+      --gold-main: #d8b87b;
+      --gold-soft: #b89862;
+      --gold-muted: rgba(216, 184, 123, 0.58);
+      --gold-line: rgba(216, 184, 123, 0.34);
+      --card-bg: rgba(36, 4, 8, 0.36);
+      --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+      --font-kai: "Ma Shan Zheng", "Xingkai SC", "STXingkai", "Kaiti SC", "STKaiti", "KaiTi", "FangSong", "BiauKai", "Songti SC", serif;
+      --font-calligraphy: "Ma Shan Zheng", "Xingkai SC", "STXingkai", "HanziPen SC", "Libian SC", "Kaiti SC", "STKaiti", "KaiTi", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-deep);
+      background-image: radial-gradient(circle at 50% 35%, var(--bg-mid) 0%, var(--bg-deep) 78%);
+      color: var(--gold-main);
+      font-family: var(--font-serif);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* Ambient floating gold dust canvas */
+    #dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.72;
+    }
+
+    /* Mobile-first frame centered on larger screens */
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 90% 55% at 50% 32%, rgba(114, 24, 34, 0.52) 0%, rgba(61, 9, 16, 0.15) 55%, transparent 100%),
+        linear-gradient(180deg, #3c080f 0%, #4b0d15 45%, #2f060b 100%);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.55);
+      overflow-x: hidden;
+    }
+
+    /* ==================== COVER / ENVELOPE ==================== */
+    .cover {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(env(safe-area-inset-top, 20px) + 20px) 24px calc(env(safe-area-inset-bottom, 20px) + 28px);
+      background:
+        radial-gradient(circle at 50% 45%, #5c131c 0%, #3d0910 46%, #240408 100%);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cover.is-open {
+      opacity: 0;
+      transform: translateX(-50%) scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-en {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: 0.42em;
+      text-indent: 0.42em;
+      color: var(--gold-main);
+      margin-bottom: 36px;
+      opacity: 0.92;
+      animation: fadeUp 1s ease both;
+    }
+
+    .seal-btn {
+      position: relative;
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-main);
+      background: radial-gradient(circle at 50% 35%, rgba(98, 22, 30, 0.9), rgba(53, 8, 13, 0.95));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 40px;
+      box-shadow:
+        0 0 0 1px rgba(216, 184, 123, 0.14),
+        0 12px 34px rgba(0, 0, 0, 0.42),
+        inset 0 0 22px rgba(216, 184, 123, 0.1);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      animation: fadeUp 1s 0.12s ease both;
+      touch-action: manipulation;
+    }
+
+    .seal-btn::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1px solid rgba(216, 184, 123, 0.25);
+      animation: pulseRing 2.8s ease-out infinite;
+    }
+
+    .seal-btn::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(216, 184, 123, 0.22);
+      pointer-events: none;
+    }
+
+    .seal-btn:active {
+      transform: scale(0.94);
+    }
+
+    .seal-char {
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "Kaiti SC", "STKaiti", serif;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--gold-bright);
+      font-weight: 400;
+      text-shadow: 0 2px 12px rgba(240, 215, 160, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .cover-names {
+      font-family: var(--font-kai);
+      font-size: 30px;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      animation: fadeUp 1s 0.25s ease both;
+    }
+
+    .cover-names .amp {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--gold-soft);
+      font-style: italic;
+      padding: 0 2px;
+    }
+
+    .cover-hint {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: 0.32em;
+      text-indent: 0.32em;
+      color: var(--gold-soft);
+      animation: breathe 2.4s ease-in-out infinite, fadeUp 1s 0.38s ease both;
+    }
+
+    /* ==================== INNER CONTENT ==================== */
+    .invitation {
+      position: relative;
+      z-index: 3;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s ease 0.2s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+
+    .invitation.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Top-left replay button matching reference */
+    .replay-btn {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 14px) + 16px);
+      left: max(18px, calc(50% - 222px));
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(216, 184, 123, 0.45);
+      background: rgba(46, 7, 12, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: var(--gold-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, opacity 0.5s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .replay-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .replay-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* ==================== HERO SECTION (PAGE 2) ==================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(env(safe-area-inset-top, 20px) + 64px) 26px calc(env(safe-area-inset-bottom, 20px) + 28px);
+      overflow: hidden;
+    }
+
+    /* Delicate gold plum blossom botanical SVG on top-right */
+    .botanical-svg {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      width: 90%;
+      max-width: 390px;
+      height: auto;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(12px, -10px) scale(0.96);
+      transform-origin: top right;
+      transition: opacity 1.6s ease 0.15s, transform 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+      z-index: 1;
+    }
+
+    .invitation.is-visible .botanical-svg {
+      opacity: 0.95;
+      transform: translate(0, 0) scale(1);
+    }
+
+    .botanical-svg .draw-line {
+      stroke-dasharray: 520;
+      stroke-dashoffset: 520;
+      transition: stroke-dashoffset 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+
+    .invitation.is-visible .botanical-svg .draw-line {
+      stroke-dashoffset: 0;
+    }
+
+    .botanical-svg .bloom {
+      opacity: 0;
+      transition: opacity 1.15s ease 0.55s;
+    }
+
+    .botanical-svg .bloom-late {
+      opacity: 0;
+      transition: opacity 1.25s ease 0.85s;
+    }
+
+    .invitation.is-visible .botanical-svg .bloom,
+    .invitation.is-visible .botanical-svg .bloom-late {
+      opacity: 1;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-start;
+      padding-left: 14px;
+      padding-top: 10px;
+    }
+
+    .vertical-calligraphy {
+      writing-mode: vertical-rl;
+      -webkit-writing-mode: vertical-rl;
+      font-family: var(--font-calligraphy);
+      font-size: clamp(64px, 18vw, 84px);
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      line-height: 1.02;
+      background: linear-gradient(175deg, #faebc3 0%, #ebd094 42%, #c9a15a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.42)) drop-shadow(0 0 18px rgba(240, 215, 160, 0.16));
+      margin-right: 18px;
+      user-select: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 1.1s ease 0.22s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+    }
+
+    .invitation.is-visible .vertical-calligraphy {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .vertical-en {
+      writing-mode: vertical-rl;
+      -webkit-writing-mode: vertical-rl;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      letter-spacing: 0.42em;
+      color: var(--gold-soft);
+      padding-top: 12px;
+      opacity: 0.88;
+      user-select: none;
+    }
+
+    .hero-bottom {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding-top: 28px;
+      padding-bottom: 10px;
+    }
+
+    .hero-names {
+      font-family: var(--font-kai);
+      font-size: clamp(32px, 9vw, 40px);
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      margin-bottom: 16px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.32);
+    }
+
+    .hero-names .amp {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--gold-soft);
+      font-style: italic;
+      margin: 0 6px;
+    }
+
+    .hero-roles {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      letter-spacing: 0.16em;
+      color: var(--gold-main);
+      margin-bottom: 14px;
+      opacity: 0.92;
+    }
+
+    .hero-roles span.sep {
+      margin: 0 12px;
+      color: var(--gold-muted);
+    }
+
+    .hero-sub {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      letter-spacing: 0.34em;
+      text-indent: 0.34em;
+      color: var(--gold-bright);
+      opacity: 0.94;
+      margin-bottom: 24px;
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      color: var(--gold-soft);
+      font-family: var(--font-serif);
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-indent: 0.28em;
+      cursor: pointer;
+      animation: floatY 2.4s ease-in-out infinite;
+    }
+
+    /* ==================== DETAILS SECTIONS ==================== */
+    .section {
+      position: relative;
+      z-index: 2;
+      padding: 26px 24px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      max-width: 72px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+    }
+
+    .divider-title {
+      font-size: 12px;
+      letter-spacing: 0.36em;
+      text-indent: 0.36em;
+      color: var(--gold-soft);
+    }
+
+    .card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--gold-line);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: inset 0 0 24px rgba(216, 184, 123, 0.04), 0 12px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(216, 184, 123, 0.14);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .invite-prose {
+      font-size: 15px;
+      line-height: 2.15;
+      letter-spacing: 0.08em;
+      color: rgba(240, 215, 160, 0.9);
+      text-align: center;
+    }
+
+    .invite-prose strong {
+      color: var(--gold-bright);
+      font-weight: 500;
+    }
+
+    /* Date & Lunar prominence */
+    .lunar-date {
+      font-family: var(--font-kai);
+      font-size: 26px;
+      letter-spacing: 0.12em;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .lunar-sub {
+      font-size: 14px;
+      letter-spacing: 0.22em;
+      color: var(--gold-main);
+      margin-bottom: 18px;
+    }
+
+    .gregorian-pill {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-line);
+      background: rgba(94, 20, 29, 0.35);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      margin-bottom: 24px;
+    }
+
+    /* Timeline */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .schedule-item {
+      padding: 16px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(216, 184, 123, 0.22);
+      background: rgba(63, 10, 17, 0.36);
+    }
+
+    .schedule-time {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .schedule-label {
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      text-indent: 0.2em;
+      color: var(--gold-main);
+      margin-bottom: 2px;
+    }
+
+    .schedule-note {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--gold-muted);
+    }
+
+    /* Countdown */
+    .countdown-wrap {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(216, 184, 123, 0.18);
+    }
+
+    .countdown-label {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-indent: 0.28em;
+      color: var(--gold-soft);
+      margin-bottom: 12px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .cd-box {
+      padding: 10px 4px;
+      border-radius: 8px;
+      background: rgba(26, 3, 6, 0.42);
+      border: 1px solid rgba(216, 184, 123, 0.18);
+    }
+
+    .cd-num {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-bright);
+      line-height: 1.2;
+    }
+
+    .cd-unit {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--gold-soft);
+      margin-top: 2px;
+    }
+
+    /* Venue Card */
+    .venue-name {
+      font-family: var(--font-kai);
+      font-size: 25px;
+      letter-spacing: 0.12em;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .venue-room {
+      display: inline-block;
+      font-size: 15px;
+      letter-spacing: 0.16em;
+      color: var(--gold-bright);
+      padding: 5px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(216, 184, 123, 0.35);
+      background: rgba(94, 20, 29, 0.42);
+      margin-bottom: 16px;
+    }
+
+    .venue-addr {
+      font-size: 14px;
+      line-height: 1.85;
+      letter-spacing: 0.06em;
+      color: rgba(240, 215, 160, 0.88);
+      margin-bottom: 22px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 10px;
+      border-radius: 999px;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      border: 1px solid var(--gold-main);
+      background: linear-gradient(135deg, #c9a66b 0%, #ead19b 100%);
+      color: #2f060b;
+      font-weight: 600;
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(216, 184, 123, 0.52);
+      background: rgba(63, 10, 17, 0.48);
+      color: var(--gold-bright);
+    }
+
+    .btn-full {
+      grid-column: 1 / -1;
+      margin-top: 2px;
+    }
+
+    /* Footer sign-off */
+    .footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 14px 24px calc(env(safe-area-inset-bottom, 20px) + 42px);
+    }
+
+    .footer-sign-date {
+      font-size: 13px;
+      letter-spacing: 0.24em;
+      color: var(--gold-soft);
+      margin-bottom: 14px;
+    }
+
+    .footer-hosts {
+      font-family: var(--font-kai);
+      font-size: 28px;
+      letter-spacing: 0.2em;
+      text-indent: 0.2em;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .footer-invite-word {
+      font-size: 15px;
+      letter-spacing: 0.45em;
+      text-indent: 0.45em;
+      color: var(--gold-main);
+      margin-bottom: 32px;
+    }
+
+    .footer-replay-link {
+      background: transparent;
+      border: 1px solid rgba(216, 184, 123, 0.34);
+      border-radius: 999px;
+      padding: 8px 20px;
+      color: var(--gold-soft);
+      font-family: var(--font-serif);
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-indent: 0.24em;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom, 20px) + 28px);
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: rgba(34, 4, 8, 0.94);
+      border: 1px solid var(--gold-main);
+      color: var(--gold-bright);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Reveal animation on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.16); opacity: 0; }
+      100% { transform: scale(1.16); opacity: 0; }
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); opacity: 0.72; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="locked">
+  <canvas id="dust-canvas" aria-hidden="true"></canvas>
+
+  <div class="phone-frame">
+    <!-- ==================== COVER SCREEN ==================== -->
+    <div id="cover" class="cover" role="button" tabindex="0" aria-label="轻触启封婚礼邀请函">
+      <div class="cover-en">WEDDING INVITATION</div>
+      <div class="seal-btn" id="seal-btn">
+        <span class="seal-char">囍</span>
+      </div>
+      <div class="cover-names">
+        <span>利国治</span>
+        <span class="amp">&amp;</span>
+        <span>张清芳</span>
+      </div>
+      <div class="cover-hint">轻触启封</div>
+    </div>
+
+    <!-- Top-left return to cover button -->
+    <button id="replay-btn" class="replay-btn" type="button" aria-label="返回封面">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+    </button>
+
+    <!-- ==================== INNER INVITATION ==================== -->
+    <main id="invitation" class="invitation">
+      <!-- Hero Screen matching reference 2 -->
+      <section class="hero">
+        <!-- Gold fine-line plum blossom & botanical SVG (richer layered composition) -->
+        <svg class="botanical-svg" viewBox="0 0 360 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Main & secondary plum branches -->
+          <path class="draw-line" d="M362 24 C308 66, 240 108, 162 126 C122 135, 92 128, 66 118" stroke="#e4c88f" stroke-width="1.65" stroke-linecap="round" opacity="0.9" />
+          <path class="draw-line" d="M292 66 C262 32, 228 14, 196 8" stroke="#d8b87b" stroke-width="1.15" stroke-linecap="round" opacity="0.78" />
+          <path class="draw-line" d="M262 84 C232 54, 210 38, 182 32" stroke="#d8b87b" stroke-width="0.95" stroke-linecap="round" opacity="0.7" />
+          <path class="draw-line" d="M238 100 C206 132, 162 158, 120 166 C100 170, 82 164, 68 156" stroke="#d8b87b" stroke-width="1.05" stroke-linecap="round" opacity="0.74" />
+          <path class="draw-line" d="M318 52 C328 98, 342 146, 362 182" stroke="#d8b87b" stroke-width="1.2" stroke-linecap="round" opacity="0.72" />
+          <path class="draw-line" d="M326 108 C302 126, 282 140, 260 156" stroke="#d8b87b" stroke-width="0.95" stroke-linecap="round" opacity="0.65" />
+          <path class="draw-line" d="M198 116 C174 100, 152 82, 134 74" stroke="#d8b87b" stroke-width="0.85" stroke-linecap="round" opacity="0.6" />
+          <path class="draw-line" d="M338 136 C312 166, 284 186, 250 198" stroke="#d8b87b" stroke-width="0.85" stroke-linecap="round" opacity="0.58" />
+
+          <!-- Plum blossom 1 (upper center) -->
+          <g class="bloom" transform="translate(226 18) scale(1.05)">
+            <ellipse cx="0" cy="-7" rx="4.2" ry="7.2" stroke="#f0d7a0" stroke-width="0.95" />
+            <ellipse cx="6.6" cy="-2.2" rx="4.2" ry="7.2" transform="rotate(72 6.6 -2.2)" stroke="#f0d7a0" stroke-width="0.95" />
+            <ellipse cx="4.1" cy="5.6" rx="4.2" ry="7.2" transform="rotate(144 4.1 5.6)" stroke="#f0d7a0" stroke-width="0.95" />
+            <ellipse cx="-4.1" cy="5.6" rx="4.2" ry="7.2" transform="rotate(216 -4.1 5.6)" stroke="#f0d7a0" stroke-width="0.95" />
+            <ellipse cx="-6.6" cy="-2.2" rx="4.2" ry="7.2" transform="rotate(288 -6.6 -2.2)" stroke="#f0d7a0" stroke-width="0.95" />
+            <circle cx="0" cy="0" r="2.1" fill="#f0d7a0" opacity="0.82" />
+            <circle cx="2.6" cy="-2.4" r="0.8" fill="#f0d7a0" />
+            <circle cx="-2.8" cy="-1.6" r="0.8" fill="#f0d7a0" />
+            <circle cx="0.6" cy="3.1" r="0.8" fill="#f0d7a0" />
+          </g>
+
+          <!-- Plum blossom 2 (large focal) -->
+          <g class="bloom" transform="translate(262 82) scale(1.32)">
+            <ellipse cx="0" cy="-7" rx="4.2" ry="7.2" stroke="#f0d7a0" stroke-width="0.9" />
+            <ellipse cx="6.6" cy="-2.2" rx="4.2" ry="7.2" transform="rotate(72 6.6 -2.2)" stroke="#f0d7a0" stroke-width="0.9" />
+            <ellipse cx="4.1" cy="5.6" rx="4.2" ry="7.2" transform="rotate(144 4.1 5.6)" stroke="#f0d7a0" stroke-width="0.9" />
+            <ellipse cx="-4.1" cy="5.6" rx="4.2" ry="7.2" transform="rotate(216 -4.1 5.6)" stroke="#f0d7a0" stroke-width="0.9" />
+            <ellipse cx="-6.6" cy="-2.2" rx="4.2" ry="7.2" transform="rotate(288 -6.6 -2.2)" stroke="#f0d7a0" stroke-width="0.9" />
+            <circle cx="0" cy="0" r="2.1" fill="#f0d7a0" opacity="0.8" />
+            <circle cx="3" cy="-2.6" r="0.7" fill="#f0d7a0" />
+            <circle cx="-3" cy="-2" r="0.7" fill="#f0d7a0" />
+            <circle cx="-1.2" cy="3.2" r="0.7" fill="#f0d7a0" />
+            <circle cx="2.5" cy="2.1" r="0.7" fill="#f0d7a0" />
+          </g>
+
+          <!-- Plum blossom 3 (mid-left) -->
+          <g class="bloom" transform="translate(198 114) scale(1.12)">
+            <ellipse cx="0" cy="-7" rx="4.1" ry="7" stroke="#e4c88f" stroke-width="0.9" />
+            <ellipse cx="6.5" cy="-2" rx="4.1" ry="7" transform="rotate(72 6.5 -2)" stroke="#e4c88f" stroke-width="0.9" />
+            <ellipse cx="4" cy="5.5" rx="4.1" ry="7" transform="rotate(144 4 5.5)" stroke="#e4c88f" stroke-width="0.9" />
+            <ellipse cx="-4" cy="5.5" rx="4.1" ry="7" transform="rotate(216 -4 5.5)" stroke="#e4c88f" stroke-width="0.9" />
+            <ellipse cx="-6.5" cy="-2" rx="4.1" ry="7" transform="rotate(288 -6.5 -2)" stroke="#e4c88f" stroke-width="0.9" />
+            <circle cx="0" cy="0" r="1.9" fill="#e4c88f" opacity="0.78" />
+          </g>
+
+          <!-- Plum blossom 4 (far right upper) -->
+          <g class="bloom-late" transform="translate(318 46) scale(0.95)">
+            <ellipse cx="0" cy="-7" rx="4" ry="7" stroke="#e4c88f" stroke-width="0.9" />
+            <ellipse cx="6.5" cy="-2" rx="4" ry="7" transform="rotate(72 6.5 -2)" stroke="#e4c88f" stroke-width="0.9" />
+            <ellipse cx="4" cy="5.5" rx="4" ry="7" transform="rotate(144 4 5.5)" stroke="#e4c88f" stroke-width="0.9" />
+            <ellipse cx="-4" cy="5.5" rx="4" ry="7" transform="rotate(216 -4 5.5)" stroke="#e4c88f" stroke-width="0.9" />
+            <ellipse cx="-6.5" cy="-2" rx="4" ry="7" transform="rotate(288 -6.5 -2)" stroke="#e4c88f" stroke-width="0.9" />
+            <circle cx="0" cy="0" r="1.7" fill="#e4c88f" opacity="0.72" />
+          </g>
+
+          <!-- Plum blossom 5 (lower branch) -->
+          <g class="bloom-late" transform="translate(152 156) scale(0.92)">
+            <ellipse cx="0" cy="-7" rx="4" ry="7" stroke="#d8b87b" stroke-width="0.9" />
+            <ellipse cx="6.5" cy="-2" rx="4" ry="7" transform="rotate(72 6.5 -2)" stroke="#d8b87b" stroke-width="0.9" />
+            <ellipse cx="4" cy="5.5" rx="4" ry="7" transform="rotate(144 4 5.5)" stroke="#d8b87b" stroke-width="0.9" />
+            <ellipse cx="-4" cy="5.5" rx="4" ry="7" transform="rotate(216 -4 5.5)" stroke="#d8b87b" stroke-width="0.9" />
+            <ellipse cx="-6.5" cy="-2" rx="4" ry="7" transform="rotate(288 -6.5 -2)" stroke="#d8b87b" stroke-width="0.9" />
+            <circle cx="0" cy="0" r="1.6" fill="#d8b87b" opacity="0.7" />
+          </g>
+
+          <!-- Buds & drifting petals -->
+          <g class="bloom-late">
+            <circle cx="192" cy="10" r="3.4" stroke="#e4c88f" stroke-width="1" />
+            <circle cx="180" cy="32" r="3" stroke="#d8b87b" stroke-width="1" />
+            <circle cx="132" cy="73" r="3.2" stroke="#d8b87b" stroke-width="1" />
+            <circle cx="104" cy="130" r="2.8" stroke="#e4c88f" stroke-width="1" />
+            <circle cx="70" cy="156" r="3" stroke="#d8b87b" stroke-width="1" />
+            <circle cx="258" cy="157" r="3.4" stroke="#e4c88f" stroke-width="1" />
+            <circle cx="332" cy="128" r="3.2" stroke="#d8b87b" stroke-width="1" />
+            <circle cx="248" cy="198" r="2.9" stroke="#d8b87b" stroke-width="1" />
+            <circle cx="290" cy="148" r="1.4" fill="#f0d7a0" opacity="0.65" />
+            <circle cx="176" cy="84" r="1.5" fill="#f0d7a0" opacity="0.55" />
+            <circle cx="222" cy="150" r="1.3" fill="#f0d7a0" opacity="0.55" />
+            <circle cx="118" cy="192" r="1.4" fill="#f0d7a0" opacity="0.5" />
+            <path d="M138 196 C135 188, 145 186, 147 194 C148 200, 140 202, 138 196 Z" stroke="#e4c88f" stroke-width="0.9" opacity="0.78" />
+            <path d="M168 214 C164 208, 173 206, 174 212 C175 217, 170 218, 168 214 Z" stroke="#d8b87b" stroke-width="0.85" opacity="0.65" />
+            <path d="M214 182 C210 177, 218 175, 220 181 C221 185, 216 186, 214 182 Z" stroke="#d8b87b" stroke-width="0.85" opacity="0.62" />
+          </g>
+
+          <!-- Fuller sweeping orchid & grass strokes -->
+          <path class="draw-line" d="M362 252 C308 196, 246 182, 186 218" stroke="#d8b87b" stroke-width="1.15" stroke-linecap="round" opacity="0.72" />
+          <path class="draw-line" d="M362 274 C302 222, 238 216, 174 268" stroke="#e4c88f" stroke-width="1.2" stroke-linecap="round" opacity="0.76" />
+          <path class="draw-line" d="M362 296 C300 248, 230 264, 168 308" stroke="#d8b87b" stroke-width="1.05" stroke-linecap="round" opacity="0.66" />
+          <path class="draw-line" d="M362 322 C310 284, 258 296, 214 352" stroke="#d8b87b" stroke-width="0.95" stroke-linecap="round" opacity="0.58" />
+          <path class="draw-line" d="M362 346 C318 312, 276 328, 246 392" stroke="#d8b87b" stroke-width="0.9" stroke-linecap="round" opacity="0.52" />
+          <path class="draw-line" d="M362 374 C330 348, 304 374, 286 436" stroke="#d8b87b" stroke-width="0.85" stroke-linecap="round" opacity="0.45" />
+          <path class="draw-line" d="M362 232 C326 206, 286 206, 250 232" stroke="#d8b87b" stroke-width="0.85" stroke-linecap="round" opacity="0.55" />
+
+          <!-- Stylized golden orchids / blossoms along lower arc -->
+          <g class="bloom-late" transform="translate(238 232) rotate(-18) scale(1.12)">
+            <path d="M0 0 C-8 -16, -2 -28, 2 -28 C6 -28, 8 -14, 0 0 Z" stroke="#f0d7a0" stroke-width="0.95" />
+            <path d="M0 0 C14 -12, 26 -8, 24 -2 C22 4, 10 4, 0 0 Z" stroke="#f0d7a0" stroke-width="0.95" />
+            <path d="M0 0 C10 12, 18 22, 12 24 C6 26, 0 12, 0 0 Z" stroke="#f0d7a0" stroke-width="0.95" />
+            <path d="M0 0 C-14 6, -22 14, -20 18 C-16 22, -4 10, 0 0 Z" stroke="#f0d7a0" stroke-width="0.95" />
+            <path d="M0 0 C-16 -2, -24 -10, -20 -14 C-16 -18, -6 -6, 0 0 Z" stroke="#f0d7a0" stroke-width="0.95" />
+            <circle cx="0" cy="0" r="1.8" fill="#f0d7a0" opacity="0.72" />
+          </g>
+          <g class="bloom-late" transform="translate(200 278) rotate(-32) scale(0.84)">
+            <path d="M0 0 C-8 -16, -2 -28, 2 -28 C6 -28, 8 -14, 0 0 Z" stroke="#e4c88f" stroke-width="0.95" />
+            <path d="M0 0 C14 -12, 26 -8, 24 -2 C22 4, 10 4, 0 0 Z" stroke="#e4c88f" stroke-width="0.95" />
+            <path d="M0 0 C10 12, 18 22, 12 24 C6 26, 0 12, 0 0 Z" stroke="#e4c88f" stroke-width="0.95" />
+            <path d="M0 0 C-14 6, -22 14, -20 18 C-16 22, -4 10, 0 0 Z" stroke="#e4c88f" stroke-width="0.95" />
+            <circle cx="0" cy="0" r="1.5" fill="#e4c88f" opacity="0.68" />
+          </g>
+          <g class="bloom-late" transform="translate(284 306) rotate(12) scale(0.76)">
+            <path d="M0 0 C-8 -16, -2 -28, 2 -28 C6 -28, 8 -14, 0 0 Z" stroke="#d8b87b" stroke-width="0.95" />
+            <path d="M0 0 C14 -12, 26 -8, 24 -2 C22 4, 10 4, 0 0 Z" stroke="#d8b87b" stroke-width="0.95" />
+            <path d="M0 0 C10 12, 18 22, 12 24 C6 26, 0 12, 0 0 Z" stroke="#d8b87b" stroke-width="0.95" />
+            <path d="M0 0 C-14 6, -22 14, -20 18 C-16 22, -4 10, 0 0 Z" stroke="#d8b87b" stroke-width="0.95" />
+          </g>
+        </svg>
+
+        <div class="hero-top">
+          <div class="vertical-calligraphy" aria-label="吾家有喜">吾家有喜</div>
+          <div class="vertical-en">WEDDING INVITATION</div>
+        </div>
+
+        <div class="hero-bottom">
+          <h1 class="hero-names">
+            <span>利国治</span>
+            <span class="amp">&amp;</span>
+            <span>张清芳</span>
+          </h1>
+          <div class="hero-roles">
+            儿：利国治<span class="sep">/</span>儿媳：张清芳
+          </div>
+          <div class="hero-sub">喜结连理 敬备喜宴</div>
+          <button type="button" class="scroll-cue" id="scroll-cue" aria-label="查看婚礼详情">
+            <span>下滑查看详情</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 2: Date (Lunar Highlighted) & Schedule -->
+      <section class="section reveal" id="date-section">
+        <div class="divider">
+          <span class="divider-title">良辰吉时</span>
+        </div>
+        <div class="card">
+          <div class="lunar-date">二〇二六年 腊月十一</div>
+          <div class="lunar-sub">农历丙午年（马年） · 辛丑月丁酉日</div>
+          <div class="gregorian-pill">公历 2027年1月18日 · 星期一</div>
+
+          <div class="schedule-grid">
+            <div class="schedule-item">
+              <div class="schedule-time">17:00</div>
+              <div class="schedule-label">恭候</div>
+              <div class="schedule-note">下午五点 · 迎宾签到</div>
+            </div>
+            <div class="schedule-item">
+              <div class="schedule-time">18:00</div>
+              <div class="schedule-label">入场</div>
+              <div class="schedule-note">晚上六点 · 喜宴开席</div>
+            </div>
+          </div>
+
+          <div class="countdown-wrap">
+            <div class="countdown-label" id="countdown-label">距喜宴恭候还有</div>
+            <div class="countdown" id="countdown">
+              <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-unit">天</span></div>
+              <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-unit">时</span></div>
+              <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-unit">分</span></div>
+              <div class="cd-box"><span class="cd-num" id="cd-secs">--</span><span class="cd-unit">秒</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Venue & Navigation -->
+      <section class="section reveal" id="venue-section">
+        <div class="divider">
+          <span class="divider-title">宴席地点</span>
+        </div>
+        <div class="card">
+          <div class="venue-name">和苑酒家（花城店）</div>
+          <div class="venue-room">3M层 和苑 28 房</div>
+          <p class="venue-addr" id="venue-addr">
+            广州市天河区花城大道1号<br />
+            合景国际金融广场3M层和苑28房
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="copy-addr-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg>
+              <span>复制地址</span>
+            </button>
+            <a class="btn btn-ghost" href="https://uri.amap.com/search?keyword=%E5%B9%BF%E5%B7%9E%E5%B8%82%E5%A4%A9%E6%B2%B3%E5%8C%BA%E8%8A%B1%E5%9F%8E%E5%A4%A7%E9%81%931%E5%8F%B7%E5%90%88%E6%99%AF%E5%9B%BD%E9%99%85%E9%87%91%E8%9E%8D%E5%B9%BF%E5%9C%BA%E5%92%8C%E8%8B%91%E9%85%92%E5%AE%B6" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>一键导航</span>
+            </a>
+            <button type="button" class="btn btn-ghost btn-full" id="save-cal-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                <line x1="16" x2="16" y1="2" y2="6" />
+                <line x1="8" x2="8" y1="2" y2="6" />
+                <line x1="3" x2="21" y1="10" y2="10" />
+              </svg>
+              <span>加入手机日历提醒</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer Sign-off -->
+      <footer class="footer reveal">
+        <div class="divider">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d8b87b" stroke-width="1.2" aria-hidden="true">
+            <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z" />
+          </svg>
+        </div>
+        <div class="footer-sign-date">丙午年腊月十一 · 敬候光临</div>
+        <div class="footer-hosts">利振淋 &nbsp; 梁晓燕</div>
+        <div class="footer-invite-word">敬 约</div>
+        <button type="button" class="footer-replay-link" id="footer-replay-btn">重新启封封面</button>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const cover = document.getElementById("cover");
+      const invitation = document.getElementById("invitation");
+      const replayBtn = document.getElementById("replay-btn");
+      const footerReplayBtn = document.getElementById("footer-replay-btn");
+      const scrollCue = document.getElementById("scroll-cue");
+      const copyAddrBtn = document.getElementById("copy-addr-btn");
+      const saveCalBtn = document.getElementById("save-cal-btn");
+      const toastEl = document.getElementById("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2400);
+      }
+
+      // Open / Close Cover
+      function openInvitation() {
+        cover.classList.add("is-open");
+        document.body.classList.remove("locked");
+        invitation.classList.add("is-visible");
+        replayBtn.classList.add("is-visible");
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+
+      function closeInvitation() {
+        window.scrollTo({ top: 0, behavior: "auto" });
+        cover.classList.remove("is-open");
+        document.body.classList.add("locked");
+        invitation.classList.remove("is-visible");
+        replayBtn.classList.remove("is-visible");
+      }
+
+      cover.addEventListener("click", openInvitation);
+      cover.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openInvitation();
+        }
+      });
+
+      replayBtn.addEventListener("click", closeInvitation);
+      footerReplayBtn.addEventListener("click", closeInvitation);
+
+      scrollCue.addEventListener("click", function () {
+        const target = document.getElementById("date-section");
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+
+      // Copy Address (WeChat & iframe-safe fallback)
+      const FULL_ADDRESS = "和苑酒家（花城店）3M层 和苑 28 房（广州市天河区花城大道1号合景国际金融广场3M层和苑28房）";
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      copyAddrBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(FULL_ADDRESS).then(function () {
+            showToast("地址已复制，可粘贴至地图导航");
+          }).catch(function () {
+            if (fallbackCopy(FULL_ADDRESS)) {
+              showToast("地址已复制，可粘贴至地图导航");
+            } else {
+              showToast("请长按上方地址手动复制");
+            }
+          });
+        } else {
+          if (fallbackCopy(FULL_ADDRESS)) {
+            showToast("地址已复制，可粘贴至地图导航");
+          } else {
+            showToast("请长按上方地址手动复制");
+          }
+        }
+      });
+
+      // Add to Calendar (.ics download)
+      saveCalBtn.addEventListener("click", function () {
+        const icsContent = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Wedding Invitation//Li & Zhang//CN",
+          "CALSCALE:GREGORIAN",
+          "BEGIN:VEVENT",
+          "DTSTART;TZID=Asia/Shanghai:20270118T170000",
+          "DTEND;TZID=Asia/Shanghai:20270118T213000",
+          "SUMMARY:利国治 & 张清芳 结婚喜宴",
+          "DESCRIPTION:农历二〇二六年丙午年腊月十一\\n17:00 恭候，18:00 入场\\n利振淋 梁晓燕 敬约",
+          "LOCATION:广州市天河区花城大道1号合景国际金融广场3M层和苑酒家28房",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+
+        try {
+          const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "利国治张清芳_婚礼喜宴_20270118.ics";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showToast("已生成日历提醒（2027年1月18日 17:00）");
+        } catch (err) {
+          showToast("请手动记下：2027年1月18日 17:00 恭候");
+        }
+      });
+
+      // Live Countdown to 2027-01-18 17:00:00 CST (+08:00)
+      const targetTime = new Date("2027-01-18T17:00:00+08:00").getTime();
+      const cdLabel = document.getElementById("countdown-label");
+      const cdDays = document.getElementById("cd-days");
+      const cdHours = document.getElementById("cd-hours");
+      const cdMins = document.getElementById("cd-mins");
+      const cdSecs = document.getElementById("cd-secs");
+
+      function pad(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetTime - now;
+        if (diff <= 0) {
+          cdLabel.textContent = "良辰已至 · 诚挚欢迎光临";
+          cdDays.textContent = "00";
+          cdHours.textContent = "00";
+          cdMins.textContent = "00";
+          cdSecs.textContent = "00";
+          return;
+        }
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        cdDays.textContent = String(days);
+        cdHours.textContent = pad(hours);
+        cdMins.textContent = pad(mins);
+        cdSecs.textContent = pad(secs);
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Scroll reveal observer
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14 });
+        revealEls.forEach(function (el) { observer.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add("in-view"); });
+      }
+
+      // Subtle floating gold dust particles on canvas
+      const canvas = document.getElementById("dust-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      const particles = [];
+      const PARTICLE_COUNT = 26;
+
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function initParticles() {
+        particles.length = 0;
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.9 + 0.6,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: -Math.random() * 0.28 - 0.08,
+            alpha: Math.random() * 0.55 + 0.18,
+            pulse: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      let rafId = null;
+      function drawParticles() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.pulse += 0.018;
+          if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+          const a = p.alpha * (0.65 + 0.35 * Math.sin(p.pulse));
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.4);
+          grad.addColorStop(0, "rgba(240, 215, 160, " + a.toFixed(3) + ")");
+          grad.addColorStop(1, "rgba(216, 184, 123, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        rafId = requestAnimationFrame(drawParticles);
+      }
+
+      // Non-blocking fancy calligraphy font load (falls back cleanly to Xingkai/Kaiti in WeChat)
+      setTimeout(function () {
+        try {
+          var fl = document.createElement("link");
+          fl.rel = "stylesheet";
+          fl.href = "https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap";
+          document.head.appendChild(fl);
+        } catch (e) {}
+      }, 60);
+
+      resizeCanvas();
+      initParticles();
+      drawParticles();
+      window.addEventListener("resize", function () {
+        resizeCanvas();
+      });
+    })();
+  </script>
+</body>
+</html>
